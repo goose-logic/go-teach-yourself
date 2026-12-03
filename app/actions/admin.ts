@@ -380,6 +380,11 @@ export async function adminResetUserPassword(
     .set({ password: hash, updatedAt: new Date() })
     .where(eq(account.id, cred.id))
 
+  await db
+    .update(user)
+    .set({ mustChangePassword: true, updatedAt: new Date() })
+    .where(eq(user.id, userId))
+
   await db.delete(session).where(eq(session.userId, userId))
 
   revalidatePath("/admin")
