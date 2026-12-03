@@ -2,14 +2,12 @@
 
 import type React from "react"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { updatePasswordAfterReset } from "@/app/actions/account"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 export function ChangePasswordForm() {
-  const router = useRouter()
   const [password, setPassword] = useState("")
   const [confirm, setConfirm] = useState("")
   const [error, setError] = useState<string | null>(null)
@@ -29,8 +27,9 @@ export function ChangePasswordForm() {
       setError(result.error ?? "Could not update password.")
       return
     }
-    router.push("/dashboard")
-    router.refresh()
+    // Full navigation: the client router cache still holds the pre-change
+    // redirect to /change-password, so router.push would bounce back here.
+    window.location.assign("/dashboard")
   }
 
   return (
